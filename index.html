@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Sesión 4: Taller de Propuesta y Pitch</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; }
+        .phase-header[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+        .task-item input:checked + label { text-decoration: line-through; color: #6b7280; }
+        .timer-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- MODAL DE MATERIALES -->
+    <div id="materials-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-lg shadow-2xl p-8 max-w-lg w-full m-4">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-2xl font-bold text-green-800">Materiales Necesarios</h3>
+                <button id="close-modal-btn" class="text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+            </div>
+            <ul class="list-disc list-inside space-y-2 text-lg">
+                <li>Ordenadores o tablets para cada equipo.</li>
+                <li>Acceso a Internet.</li>
+                <li>  Plantilla del "Informe de Diseño y Viabilidad"   (Google Doc).</li>
+                <li>Acceso a Google Slides, Canva o Gamma.</li>
+                <li>Los Padlets de cada equipo (con la investigación de la Sesión 3).</li>
+                <li>El "Pliego de Licitación" (para consulta).</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="container mx-auto p-4 sm:p-6 md:p-8">
+        <!-- CABECERA -->
+        <header class="bg-white p-6 rounded-xl shadow-md mb-8 border-l-8 border-green-700">
+            <h1 class="text-3xl sm:text-4xl font-black text-gray-900">Proyecto "Sembrando Futuro"</h1>
+            <h2 class="text-xl sm:text-2xl font-bold text-green-700 mt-1">Guion Interactivo: Sesión 4</h2>
+            <div class="flex justify-between items-center mt-4">
+                <p class="text-gray-600"><strong>Fecha:</strong> Lunes, 3 de Noviembre de 2025</p>
+                <button id="open-modal-btn" class="bg-blue-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">
+                    Ver Materiales 📋
+                </button>
+            </div>
+        </header>
+
+        <!-- FASES DE LA SESIÓN -->
+        <div class="space-y-6">
+
+            <!-- FASE 1 -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                <button class="w-full p-5 flex justify-between items-center text-left phase-header" aria-expanded="true" data-target="phase1-content">
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">FASE 1: Briefing y Objetivos</h3>
+                        <p class="text-gray-500">Explicación de los dos entregables.</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="text-right">
+                            <span class="font-bold text-lg text-green-700">10 min</span>
+                            <div id="timer1" class="text-gray-600 font-mono">10:00</div>
+                        </div>
+                        <span class="text-2xl transition-transform chevron">▲</span>
+                    </div>
+                </button>
+                <div id="phase1-content" class="p-6 border-t">
+                    <div class="flex justify-center space-x-2 mb-6">
+                        <button class="timer-btn px-4 py-1 bg-green-600 text-white rounded hover:bg-green-700" data-time="600" data-timer-id="timer1">Iniciar</button>
+                        <button class="timer-btn px-4 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600" data-action="pause" data-timer-id="timer1">Pausar</button>
+                        <button class="timer-btn px-4 py-1 bg-red-600 text-white rounded hover:bg-red-700" data-action="reset" data-timer-id="timer1">Reset</button>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="task-item"><input type="checkbox" id="task1-1"><label for="task1-1" class="ml-3 text-lg">Saludar y anunciar el objetivo de hoy: crear la Propuesta Oficial.</label></div>
+                        <div class="task-item"><input type="checkbox" id="task1-2"><label for="task1-2" class="ml-3 text-lg">Explicar los 2 entregables y su diferencia:</label></div>
+                        <div class="bg-yellow-100 p-4 rounded-lg">
+                            <ul class="list-disc list-inside ml-4">
+                                <li>1. El Informe (Google Doc): Es el "contrato". Contiene TODOS los detalles técnicos, planos, códigos y presupuestos. Es lógico y detallado.</li>
+                                <li>2. La Presentación (Canva/Slides): Es el "pitch". Es visual, persuasiva y resume lo mejor del informe para convencer a la dirección.</li>
+                            </ul>
+                        </div>
+                         <div class="task-item"><input type="checkbox" id="task1-3"><label for="task1-3" class="ml-3 text-lg">Anunciar que hoy se trabajará en ambos en paralelo.</label></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FASE 2 -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                <button class="w-full p-5 flex justify-between items-center text-left phase-header" aria-expanded="false" data-target="phase2-content">
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">FASE 2: Taller de Documentación</h3>
+                        <p class="text-gray-500">Cada rol rellena su parte del Informe.</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="text-right">
+                            <span class="font-bold text-lg text-green-700">40 min</span>
+                            <div id="timer2" class="text-gray-600 font-mono">40:00</div>
+                        </div>
+                        <span class="text-2xl transition-transform chevron">▼</span>
+                    </div>
+                </button>
+                <div id="phase2-content" class="p-6 border-t hidden">
+                    <div class="flex justify-center space-x-2 mb-6">
+                        <button class="timer-btn px-4 py-1 bg-green-600 text-white rounded hover:bg-green-700" data-time="2400" data-timer-id="timer2">Iniciar</button>
+                        <button class="timer-btn px-4 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600" data-action="pause" data-timer-id="timer2">Pausar</button>
+                        <button class="timer-btn px-4 py-1 bg-red-600 text-white rounded hover:bg-red-600" data-action="reset" data-timer-id="timer2">Reset</button>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="task-item"><input type="checkbox" id="task2-1"><label for="task2-1" class="ml-3 text-lg">Indicar a los equipos que abran la plantilla del "Informe de Viabilidad" en un Google Doc compartido.</label></div>
+                        <div class="task-item"><input type="checkbox" id="task2-2"><label for="task2-2" class="ml-3 text-lg">Asignar tareas por rol para rellenar el informe (¡Divide y Vencerás!):</label></div>
+                         <div class="bg-blue-100 p-4 rounded-lg space-y-3">
+                            <p>🧬     Biólogo/a:     Rellena Secciones 2 (Contexto), 3 (Equipo), 6 (Plan de Cultivos), 11 (Sostenibilidad) y 12 (Plan de Datos).</p>
+                            <p>💻     Programador/a:     Rellena Secciones 1 (Resumen), 4 (Diagnóstico), 7 (Plan Tecnológico), 8 (Cronograma) y 10 (Riesgos).</p>
+                            <p>🎨     Diseñador/a:     Rellena Sección 5 (Diseño DUA) y 13 (Anexos).</p>
+                            <p>📢     Community Mgr:     ¡Tu turno viene en la Fase 3! Por ahora, tu rol es de     Coordinador/a    . Ayuda a que todos tengan la información que necesitan y revisa que el trabajo esté cohesionado.</p>
+                         </div>
+                         <div class="task-item"><input type="checkbox" id="task2-3"><label for="task2-3" class="ml-3 text-lg">  Tarea Crítica (Colaborativa):   Todos deben rellenar juntos la Sección 9 (Presupuesto) con la lista de la compra.</label></div>
+                         <div class="task-item"><input type="checkbox" id="task2-4"><label for="task2-4" class="ml-3 text-lg">Tu Rol: Circular por las "oficinas" (mesas) resolviendo dudas sobre el informe.</label></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FASE 3 -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                <button class="w-full p-5 flex justify-between items-center text-left phase-header" aria-expanded="false" data-target="phase3-content">
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">FASE 3: Taller Creativo</h3>
+                        <p class="text-gray-500">Volcar la información del Informe al Pitch.</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="text-right">
+                            <span class="font-bold text-lg text-green-700">30 min</span>
+                            <div id="timer3" class="text-gray-600 font-mono">30:00</div>
+                        </div>
+                        <span class="text-2xl transition-transform chevron">▼</span>
+                    </div>
+                </button>
+                <div id="phase3-content" class="p-6 border-t hidden">
+                    <div class="flex justify-center space-x-2 mb-6">
+                        <button class="timer-btn px-4 py-1 bg-green-600 text-white rounded hover:bg-green-700" data-time="1800" data-timer-id="timer3">Iniciar</button>
+                        <button class="timer-btn px-4 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600" data-action="pause" data-timer-id="timer3">Pausar</button>
+                        <button class="timer-btn px-4 py-1 bg-red-600 text-white rounded hover:bg-red-600" data-action="reset" data-timer-id="timer3">Reset</button>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="task-item"><input type="checkbox" id="task3-1"><label for="task3-1" class="ml-3 text-lg">Anunciar el cambio de tercio: ¡Ahora a "vender" el proyecto!</label></div>
+                        <div class="task-item"><input type="checkbox" id="task3-2"><label for="task3-2" class="ml-3 text-lg">Indicar a los equipos que abran Google Slides, Canva o Gamma.</label></div>
+                        <div class="task-item"><input type="checkbox" id="task3-3"><label for="task3-3" class="ml-3 text-lg">Asignar nuevas tareas para crear la presentación:</label></div>
+                         <div class="bg-blue-100 p-4 rounded-lg space-y-3">
+                            <p>🎨     Diseñador/a:     (Lidera) Elige la plantilla de la presentación, los colores, la tipografía y el logo. Empieza a maquetar.</p>
+                            <p>📢     Community Mgr:     (Lidera) Escribe el "guion" del pitch. Resume los puntos fuertes. Además, es tu momento de crear los activos digitales:     Crear la web en Google Sites     y     Crear los perfiles de redes (Instagram/TikTok)    .</p>
+                            <p>🧬💻     Biólogo/a y Programador/a:     (Soporte) Pasan al Diseñador las imágenes clave (bocetos 3D, esquemas Fritzing) y revisan que la info técnica sea correcta.</p>
+                         </div>
+                         <div class="task-item"><input type="checkbox" id="task3-4"><label for="task3-4" class="ml-3 text-lg">Recordarles que la presentación debe responder a los   4 Criterios de Evaluación   del Pliego.</label></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FASE 4 -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                <button class="w-full p-5 flex justify-between items-center text-left phase-header" aria-expanded="false" data-target="phase4-content">
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">FASE 4: Cierre y Próximos Pasos</h3>
+                        <p class="text-gray-500">Revisión de tareas y asignación para casa.</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="text-right">
+                            <span class="font-bold text-lg text-green-700">10 min</span>
+                            <div id="timer4" class="text-gray-600 font-mono">10:00</div>
+                        </div>
+                        <span class="text-2xl transition-transform chevron">▼</span>
+                    </div>
+                </button>
+                <div id="phase4-content" class="p-6 border-t hidden">
+                    <div class="flex justify-center space-x-2 mb-6">
+                        <button class="timer-btn px-4 py-1 bg-green-600 text-white rounded hover:bg-green-700" data-time="600" data-timer-id="timer4">Iniciar</button>
+                        <button class="timer-btn px-4 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600" data-action="pause" data-timer-id="timer4">Pausar</button>
+                        <button class="timer-btn px-4 py-1 bg-red-600 text-white rounded hover:bg-red-600" data-action="reset" data-timer-id="timer4">Reset</button>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="task-item"><input type="checkbox" id="task4-1"><label for="task4-1" class="ml-3 text-lg">Poner en común: ¿Qué equipos tienen ya el esqueleto del informe? ¿Qué equipos tienen la plantilla de la presentación?</label></div>
+                        <div class="task-item"><input type="checkbox" id="task4-2"><label for="task4-2" class="ml-3 text-lg">  Tarea para la próxima sesión:  </label></div>
+                        <div class="bg-yellow-100 p-4 rounded-lg">
+                            <p>El "Informe de Viabilidad" debe estar terminado al 100%.</p>
+                            <p>La "Presentación" debe estar terminada al 100%.</p>
+                            <p>El Google Site y los perfiles de redes deben estar creados y con el logo subido.</p>
+                        </div>
+                        <div class="task-item"><input type="checkbox" id="task4-3"><label for="task4-3" class="ml-3 text-lg">Anunciar la Sesión 5:   "Ensayo General"  . Cada equipo presentará su pitch al resto de la clase para recibir feedback.</label></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            try {
+                // Lógica para acordeones
+                const phaseHeaders = document.querySelectorAll('.phase-header');
+                phaseHeaders.forEach(header => {
+                    header.addEventListener('click', () => {
+                        const target = document.getElementById(header.dataset.target);
+                        const isExpanded = header.getAttribute('aria-expanded') === 'true';
+                        header.setAttribute('aria-expanded', !isExpanded);
+                        target.classList.toggle('hidden');
+                    });
+                });
+            } catch (e) {
+                console.error('Error en la lógica de acordeones:', e);
+            }
+
+            try {
+                // Lógica para el modal
+                const modal = document.getElementById('materials-modal');
+                const openBtn = document.getElementById('open-modal-btn');
+                const closeBtn = document.getElementById('close-modal-btn');
+                openBtn.addEventListener('click', () => modal.classList.remove('hidden'));
+                closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.classList.add('hidden');
+                    }
+                });
+            } catch (e) {
+                console.error('Error en la lógica del modal:', e);
+            }
+
+            try {
+                // Lógica para los temporizadores
+                const timers = {};
+                document.querySelectorAll('.timer-btn').forEach(button => {
+                    const timerId = button.dataset.timerId;
+                    if (!timers[timerId]) {
+                        timers[timerId] = { interval: null, remaining: 0, initialTime: 0 };
+                    }
+
+                    button.addEventListener('click', () => {
+                        const action = button.dataset.action;
+                        const timerDisplay = document.getElementById(timerId);
+
+                        if (button.dataset.time) { // Botón de Iniciar
+                            clearInterval(timers[timerId].interval);
+                            const totalSeconds = parseInt(button.dataset.time, 10);
+                            timers[timerId].initialTime = totalSeconds;
+                            timers[timerId].remaining = totalSeconds;
+                            
+                            timers[timerId].interval = setInterval(() => {
+                                timers[timerId].remaining--;
+                                const minutes = Math.floor(timers[timerId].remaining / 60).toString().padStart(2, '0');
+                                const seconds = (timers[timerId].remaining % 60).toString().padStart(2, '0');
+                                timerDisplay.textContent = `${minutes}:${seconds}`;
+
+                                if (timers[timerId].remaining <= 0) {
+                                    clearInterval(timers[timerId].interval);
+                                    timerDisplay.textContent = "¡Tiempo!";
+                                    timerDisplay.classList.add('text-red-500', 'font-bold');
+                                }
+                            }, 1000);
+                        } else if (action === 'pause') {
+                            clearInterval(timers[timerId].interval);
+                        } else if (action === 'reset') {
+                            clearInterval(timers[timerId].interval);
+                            timers[timerId].remaining = timers[timerId].initialTime || parseInt(document.querySelector(`.timer-btn[data-timer-id="${timerId}"][data-time]`).dataset.time, 10);
+                            const minutes = Math.floor(timers[timerId].remaining / 60).toString().padStart(2, '0');
+                            const seconds = (timers[timerId].remaining % 60).toString().padStart(2, '0');
+                            timerDisplay.textContent = `${minutes}:${seconds}`;
+                            timerDisplay.classList.remove('text-red-500', 'font-bold');
+                        }
+                    });
+                });
+            } catch (e) {
+                console.error('Error en la lógica de temporizadores:', e);
+            }
+        });
+    </script>
+</body>
+</html>
